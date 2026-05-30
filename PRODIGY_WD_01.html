@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODIGY_WD_01 – Interactive Nav Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nav-bg: transparent;
+    --nav-text: #fff;
+    --nav-scrolled-bg: rgba(8,8,20,0.92);
+    --nav-scrolled-text: #e8e0ff;
+    --accent: #a78bfa;
+    --accent2: #f472b6;
+    --dark: #080814;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: var(--nav-bg);
+    transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: var(--nav-scrolled-bg);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    padding: 0.9rem 3rem;
+    backdrop-filter: blur(18px);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem;
+    color: var(--nav-text); letter-spacing: 0.08em; text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .logo { color: var(--nav-scrolled-text); }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    position: relative; padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { width: 100%; }
+  nav.scrolled .nav-links a { color: rgba(232,224,255,0.75); }
+  nav.scrolled .nav-links a:hover { color: var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #2d1b69 0%, var(--dark) 70%);
+    text-align: center;
+  }
+  #hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(3rem, 9vw, 8rem); line-height: 1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: fadeUp 1s ease both;
+  }
+  #hero p {
+    font-family: 'DM Sans', sans-serif; font-weight: 300;
+    font-size: clamp(1rem, 2.5vw, 1.35rem); color: rgba(255,255,255,0.6);
+    max-width: 52ch; margin: 1.6rem auto 2.5rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .cta {
+    display: inline-block; padding: 0.9rem 2.4rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-family: 'Syne', sans-serif; font-weight: 700;
+    text-decoration: none; border-radius: 50px; letter-spacing: 0.05em;
+    box-shadow: 0 8px 32px rgba(167,139,250,0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .cta:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(244,114,182,0.45); }
+
+  #about { background: #0d0d1f; }
+  #about h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(2rem,5vw,3.5rem); color: #fff; margin-bottom: 1rem; }
+  #about p { font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.55); max-width: 55ch; font-size: 1.1rem; line-height: 1.8; text-align: center; }
+
+  #work { background: #080814; }
+  #work h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(2rem,5vw,3.5rem); color: #fff; margin-bottom: 2.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; width: 100%; max-width: 900px; }
+  .card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 2rem 1.5rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 16px 48px rgba(167,139,250,0.2); }
+  .card-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; }
+  .card h3 { font-family: 'Syne', sans-serif; color: #fff; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .card p { font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.45); font-size: 0.9rem; line-height: 1.6; }
+
+  #contact { background: radial-gradient(ellipse 70% 50% at 50% 100%, #1a0a3d 0%, #080814 70%); }
+  #contact h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(2rem,5vw,3.5rem); color: #fff; margin-bottom: 1rem; }
+  #contact p { font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.5); font-size: 1.1rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.2rem; }
+    nav.scrolled { padding: 0.7rem 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="logo">PRODIGY</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <h1>Build.<br>Design.<br>Launch.</h1>
+  <p>A responsive landing page showcasing an interactive navbar that transforms on scroll and hover — built with pure HTML, CSS & JS.</p>
+  <a href="#about" class="cta">Explore ↓</a>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>This page demonstrates a sticky navigation bar that smoothly transitions its background, shadow, and spacing as you scroll. Hover any nav link to see the animated underline effect.</p>
+</section>
+
+<section id="work">
+  <h2>Work</h2>
+  <div class="cards">
+    <div class="card"><div class="card-num">01</div><h3>Nav Menu</h3><p>Fixed position navbar with scroll & hover colour transitions.</p></div>
+    <div class="card"><div class="card-num">02</div><h3>Stopwatch</h3><p>Start, pause, reset & lap tracking built in JS.</p></div>
+    <div class="card"><div class="card-num">03</div><h3>Tic-Tac-Toe</h3><p>Two-player & AI opponent with win detection.</p></div>
+    <div class="card"><div class="card-num">04</div><h3>Portfolio</h3><p>Personal showcase with sections for skills & projects.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Reach out via <strong style="color:var(--accent)">LinkedIn</strong> or email to collaborate.</p>
+</section>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+  // smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
